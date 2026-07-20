@@ -1,0 +1,291 @@
+/* ========================================
+   Raccoon Battle Widget
+   style.css
+======================================== */
+
+/* Gesamtes Overlay */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Spielfeld */
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Container für alle Waschbären */
+#racoon-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* Container für Effekte */
+#effects-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ========================================
+   Waschbär
+======================================== */
+
+.racoon {
+
+    position: absolute;
+
+    width: 96px;
+    height: 96px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+
+    transition:
+        left .05s linear,
+        top .05s linear,
+        opacity .4s ease;
+
+}
+
+/* Bild */
+
+.racoon img {
+
+    width: 100%;
+    height: 100%;
+
+    image-rendering: pixelated;
+
+    pointer-events: none;
+
+}
+
+/* ========================================
+   Blickrichtung
+======================================== */
+
+.walk.face-right img {
+
+    animation: walkRight .35s infinite alternate;
+
+}
+
+.walk.face-left img {
+
+    animation: walkLeft .35s infinite alternate;
+
+}
+
+@keyframes walkRight {
+
+    from {
+
+        transform:
+            scaleX(1)
+            translateY(0px);
+
+    }
+
+    to {
+
+        transform:
+            scaleX(1)
+            translateY(-4px);
+
+    }
+
+}
+
+@keyframes walkLeft {
+
+    from {
+
+        transform:
+            scaleX(-1)
+            translateY(0px);
+
+    }
+
+    to {
+
+        transform:
+            scaleX(-1)
+            translateY(-4px);
+
+    }
+
+}
+
+/* ========================================
+   Namensschild
+======================================== */
+
+.name-tag {
+
+    position: absolute;
+
+    bottom: 100%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    margin-bottom: 8px;
+
+    padding: 2px 8px;
+
+    border-radius: 12px;
+
+    background: rgba(0,0,0,.65);
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    text-shadow: 1px 1px 2px black;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+}
+
+/* ========================================
+   Angriff
+======================================== */
+
+.attack {
+
+    animation: attack .35s ease;
+
+}
+
+@keyframes attack {
+
+    0% {
+
+        transform: rotate(0deg);
+
+    }
+
+    30% {
+
+        transform: rotate(-15deg);
+
+    }
+
+    60% {
+
+        transform: rotate(25deg);
+
+    }
+
+    100% {
+
+        transform: rotate(0deg);
+
+    }
+
+}
+
+/* ========================================
+   Tod
+======================================== */
+
+.dead {
+
+    animation: die .6s forwards;
+
+}
+
+@keyframes die {
+
+    from {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        opacity: 0;
+
+        transform: scale(.2) rotate(360deg);
+
+    }
+
+}
+
+/* ========================================
+   Treffer-Effekt
+======================================== */
+
+.hit-effect {
+
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    pointer-events: none;
+
+    animation: hit .35s forwards;
+
+}
+
+.hit-effect img{
+
+    width:100%;
+    height:100%;
+
+}
+
+@keyframes hit {
+
+    from {
+
+        transform: scale(0);
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        transform: scale(1.4);
+
+    }
+
+    to {
+
+        transform: scale(2);
+
+        opacity: 0;
+
+    }
+
+}
